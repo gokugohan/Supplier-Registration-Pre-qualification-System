@@ -1,6 +1,6 @@
-# CNA Supplier Pre-Qualification System
+# Supplier Pre-Qualification System
 
-A web-based supplier pre-qualification management system built for the **Comissão Nacional de Aprovisionamento (CNA)** of Timor-Leste. The system manages the full lifecycle of supplier pre-qualification — from tender publication and application submission through document verification, multi-evaluator scoring, and final qualification decisions.
+A web-based supplier pre-qualification management system that follows the **Comissão Nacional de Aprovisionamento (CNA)** pre-qualification framework of Timor-Leste. The system manages the full lifecycle of supplier pre-qualification — from tender publication and application submission through document verification, multi-evaluator scoring, and final qualification decisions.
 
 ---
 
@@ -207,4 +207,4 @@ Admin views consolidated scores → Applies final decision
 
 ## License
 
-This project is developed for the Government of Timor-Leste / CNA. All rights reserved.
+MIT License
