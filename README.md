@@ -1,58 +1,210 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# CNA Supplier Pre-Qualification System
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+A web-based supplier pre-qualification management system built for the **Comissão Nacional de Aprovisionamento (CNA)** of Timor-Leste. The system manages the full lifecycle of supplier pre-qualification — from tender publication and application submission through document verification, multi-evaluator scoring, and final qualification decisions.
 
-## About Laravel
+---
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Features
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+### Tender Management
+- Create, publish, close, and delete tenders with category classification (Works, Goods, Services, Consultancy)
+- Auto-generated CNA reference numbers (`CNA/YYYY/CAT/NNN`)
+- Configurable pre-qualification and tender submission deadlines
+- Automatic creation of standard CNA evaluation criteria on tender creation
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+### 7-Step Application Wizard
+Suppliers complete a structured application across 7 sections:
 
-## Learning Laravel
+| Section | Description |
+|---------|-------------|
+| **A — Applicant Information** | Company registration details, address, contact info |
+| **B — Legal Documents** | SORCA certificate, NIF, tax clearance, directors list (file uploads) |
+| **C — Financial Capacity** | 3-year audited turnover, net worth, bank details |
+| **D — Technical Capacity** | Equipment inventory, facilities, ISO/quality certifications |
+| **E — Past Experience** | Relevant contracts from the past 5 years with client references |
+| **F — Key Personnel** | Qualifications and experience of key staff |
+| **G — Declarations** | Anti-corruption, conflict of interest, and accuracy declarations |
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+Applications can be saved as drafts and submitted only when all 7 sections are complete.
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+### Document Management
+- Per-section document upload (PDF, JPG, PNG — max 5 MB)
+- Documents stored privately (not publicly accessible via URL)
+- Procurement officer verification workflow (verify / reject with reason)
+- Automatic replacement when a document is re-uploaded
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+### Multi-Evaluator Scoring
+CNA scoring framework (100 points total):
 
-## Agentic Development
+| Criterion | Type | Max Score | Min to Pass |
+|-----------|------|-----------|-------------|
+| Legal Compliance | Pass/Fail | — | Must pass |
+| Financial Capacity | Scored | 30 | 18 |
+| Technical Capacity | Scored | 30 | 18 |
+| Past Experience | Scored | 25 | 15 |
+| Key Personnel | Scored | 15 | 9 |
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+- Multiple evaluators score independently
+- Scores are averaged across evaluators for the consolidated result
+- Supplier qualifies if: legal compliance passes **and** each category meets its minimum **and** total ≥ 60/100
+
+### Reports & Audit
+- Tender pre-qualification results report (HTML + PDF export via DomPDF)
+- Supplier application history report
+- Full audit log of all actions (status changes, document downloads, evaluation submissions, etc.)
+
+### Role-Based Access Control
+Four roles managed via Spatie Laravel Permission:
+
+| Role | Capabilities |
+|------|-------------|
+| **Supplier** | Register company, apply to tenders, upload documents, submit application |
+| **Evaluator** | Score assigned applications, view application details and documents |
+| **Procurement Officer** | Manage tenders, verify documents, update application status, view reports |
+| **Super Admin** | All of the above + user management, audit log, final qualification decision |
+
+---
+
+## Tech Stack
+
+| Layer | Technology |
+|-------|-----------|
+| Framework | Laravel 13 (PHP 8.3) |
+| Auth | Laravel Breeze (Blade stack) |
+| UI | Tailwind CSS 4, Alpine.js 3 |
+| Roles & Permissions | Spatie Laravel Permission 7 |
+| PDF Generation | barryvdh/laravel-dompdf |
+| Database | SQLite (dev) / MySQL (production) |
+| Build | Vite |
+
+---
+
+## Installation
+
+### Requirements
+- PHP 8.3+
+- Composer
+- Node.js 20+
+
+### Setup
 
 ```bash
-composer require laravel/boost --dev
+# Clone the repository
+git clone <repo-url>
+cd Supplier-Registration-Pre-qualification-System
 
-php artisan boost:install
+# Install PHP dependencies
+composer install
+
+# Install Node dependencies and build assets
+npm install && npm run build
+
+# Copy environment file and configure
+cp .env.example .env
+php artisan key:generate
+
+# Run database migrations
+php artisan migrate
+
+# Seed with roles, test users, and sample tenders
+php artisan db:seed
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+### Test Accounts
 
-## Contributing
+| Role | Email | Password |
+|------|-------|----------|
+| Super Admin | admin@cna.gov.tl | password |
+| Procurement Officer | officer@cna.gov.tl | password |
+| Evaluator | evaluator1@cna.gov.tl | password |
+| Supplier (sample) | supplier1@example.com | password |
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+---
 
-## Code of Conduct
+## Project Structure
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+```
+app/
+├── Http/Controllers/
+│   ├── ApplicationController.php       # Application lifecycle
+│   ├── ApplicationSectionController.php # 7-step wizard
+│   ├── DocumentController.php          # Upload, download, verify
+│   ├── EvaluationController.php        # Scoring and submission
+│   ├── TenderController.php            # Tender CRUD + publish/close
+│   ├── SupplierController.php          # Supplier registry + profile
+│   ├── ReportController.php            # HTML + PDF reports
+│   └── DashboardController.php         # Role-based dashboard routing
+├── Models/
+│   ├── Application.php                 # 7-section progress tracking
+│   ├── ApplicationSection.php          # JSON section data storage
+│   ├── Document.php                    # File metadata + verification
+│   ├── Evaluation.php                  # Per-evaluator criteria scores
+│   ├── EvaluationCriteria.php          # Tender-specific scoring criteria
+│   ├── Supplier.php                    # Company profile
+│   ├── Tender.php                      # Procurement tender
+│   ├── AuditLog.php                    # Immutable action history
+│   └── User.php                        # Auth + role
+├── Services/
+│   ├── DocumentService.php             # Secure file upload/storage
+│   └── EvaluationService.php           # Score aggregation + qualification logic
+└── Http/Requests/
+    └── Application/                    # Per-section form validation
+        ├── ApplicantInfoRequest.php
+        ├── FinancialCapacityRequest.php
+        ├── TechnicalCapacityRequest.php
+        ├── PastExperienceRequest.php
+        ├── KeyPersonnelRequest.php
+        └── DeclarationsRequest.php
 
-## Security Vulnerabilities
+resources/views/
+├── dashboard/          # supplier.blade.php, evaluator.blade.php, officer.blade.php
+├── tenders/            # index, show, create, edit, admin-index
+├── applications/       # index, create, show
+│   └── sections/       # One view per section (A–G) + _progress component
+├── evaluations/        # score.blade.php, summary.blade.php
+├── suppliers/          # index.blade.php, show.blade.php
+├── supplier/           # profile.blade.php
+└── reports/
+    ├── tender-summary.blade.php
+    ├── supplier-history.blade.php
+    ├── audit-log.blade.php
+    └── pdf/tender-summary.blade.php    # DomPDF landscape template
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+database/
+├── migrations/         # 12 migrations (users, suppliers, tenders, applications,
+│                       #   sections, documents, evaluations, criteria, audit_logs)
+└── seeders/
+    ├── RoleSeeder.php              # 4 roles + 13 permissions
+    ├── UserSeeder.php              # Test accounts for all roles
+    ├── TenderSeeder.php            # 3 sample tenders
+    └── EvaluationCriteriaSeeder.php # Standard CNA criteria for all tenders
+```
+
+---
+
+## Application Workflow
+
+```
+Tender Published
+      │
+      ▼
+Supplier applies → 7-section wizard (save as draft) → Submit
+      │
+      ▼
+Procurement Officer reviews → Updates status → "Under Review"
+      │
+      ▼
+Evaluators score independently (legal pass/fail + 4 scored criteria)
+      │
+      ▼
+Admin views consolidated scores → Applies final decision
+      │
+      ├── Qualified (total ≥ 60, all minimums met, legal passed)
+      └── Not Qualified
+```
+
+---
 
 ## License
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+This project is developed for the Government of Timor-Leste / CNA. All rights reserved.
