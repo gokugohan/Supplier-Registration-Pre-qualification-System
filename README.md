@@ -1,6 +1,6 @@
 # Supplier Pre-Qualification System
 
-A web-based supplier pre-qualification management system that follows the **Comissão Nacional de Aprovisionamento (CNA)** pre-qualification framework of Timor-Leste. The system manages the full lifecycle of supplier pre-qualification — from tender publication and application submission through document verification, multi-evaluator scoring, and final qualification decisions.
+A web-based supplier pre-qualification management system for public procurement. The system manages the full lifecycle of supplier pre-qualification — from tender publication and application submission through document verification, multi-evaluator scoring, and final qualification decisions.
 
 ---
 
@@ -8,9 +8,9 @@ A web-based supplier pre-qualification management system that follows the **Comi
 
 ### Tender Management
 - Create, publish, close, and delete tenders with category classification (Works, Goods, Services, Consultancy)
-- Auto-generated CNA reference numbers (`CNA/YYYY/CAT/NNN`)
+- Auto-generated reference numbers (`REF/YYYY/CAT/NNN`)
 - Configurable pre-qualification and tender submission deadlines
-- Automatic creation of standard CNA evaluation criteria on tender creation
+- Automatic creation of standard evaluation criteria on tender creation
 
 ### 7-Step Application Wizard
 Suppliers complete a structured application across 7 sections:
@@ -34,7 +34,7 @@ Applications can be saved as drafts and submitted only when all 7 sections are c
 - Automatic replacement when a document is re-uploaded
 
 ### Multi-Evaluator Scoring
-CNA scoring framework (100 points total):
+Scoring framework (100 points total):
 
 | Criterion | Type | Max Score | Min to Pass |
 |-----------|------|-----------|-------------|
@@ -114,9 +114,9 @@ php artisan db:seed
 
 | Role | Email | Password |
 |------|-------|----------|
-| Super Admin | admin@cna.gov.tl | password |
-| Procurement Officer | officer@cna.gov.tl | password |
-| Evaluator | evaluator1@cna.gov.tl | password |
+| Super Admin | admin@example.com | password |
+| Procurement Officer | officer@example.com | password |
+| Evaluator | evaluator1@example.com | password |
 | Supplier (sample) | supplier1@example.com | password |
 
 ---
@@ -177,7 +177,7 @@ database/
     ├── RoleSeeder.php              # 4 roles + 13 permissions
     ├── UserSeeder.php              # Test accounts for all roles
     ├── TenderSeeder.php            # 3 sample tenders
-    └── EvaluationCriteriaSeeder.php # Standard CNA criteria for all tenders
+    └── EvaluationCriteriaSeeder.php # Standard evaluation criteria for all tenders
 ```
 
 ---

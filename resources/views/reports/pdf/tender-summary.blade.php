@@ -34,8 +34,8 @@
 </head>
 <body>
     <div class="header">
-        <h1>CNA Pre-Qualification Report</h1>
-        <p>Comissão Nacional de Aprovisionamento &mdash; Timor-Leste</p>
+        <h1>Pre-Qualification Report</h1>
+        <p>Supplier Pre-Qualification System</p>
         <p>Generated: {{ now()->format('d F Y H:i') }}</p>
     </div>
 
